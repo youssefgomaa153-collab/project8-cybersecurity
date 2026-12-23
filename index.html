@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 8: Isolating an Infected Device</title>
+<style>
+  :root {
+    --navy:#17334a; --blue:#176b87; --pale:#eef5f8;
+    --ink:#202b33; --muted:#536471; --gold:#e7ad45; --white:#fff;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--pale); color:var(--ink);
+    font:16px/1.65 Arial, Helvetica, sans-serif;
+  }
+  header {
+    background:linear-gradient(130deg,var(--navy),var(--blue));
+    color:var(--white); text-align:center; padding:3rem 1rem;
+  }
+  header h1 { max-width:900px; margin:.5rem auto; line-height:1.2; }
+  header p { margin:.4rem auto; max-width:850px; }
+  main { max-width:1000px; margin:auto; padding:1rem; }
+  section {
+    background:var(--white); padding:1.4rem; margin:1rem 0;
+    border-radius:10px; box-shadow:0 3px 14px #17334a12;
+  }
+  h2,h3 { color:var(--navy); line-height:1.3; }
+  .callout { border-left:5px solid var(--gold); background:#fff8e9; padding:.8rem 1rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.8rem; }
+  .card { background:#f2f7f9; padding:1rem; border-radius:8px; }
+  table { border-collapse:collapse; width:100%; margin:1rem 0; }
+  th,td { border:1px solid #cbd6dc; text-align:left; vertical-align:top; padding:.7rem; }
+  th { background:#e7f0f4; }
+  pre { overflow:auto; background:#102434; color:#e8f4fa; padding:1rem; border-radius:8px; }
+  a { color:#075d80; overflow-wrap:anywhere; }
+  .small { color:var(--muted); font-size:.93rem; }
+  footer { text-align:center; padding:2rem 1rem; color:var(--muted); }
+  @media print {
+    body { background:#fff; }
+    section { box-shadow:none; break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p>Egyptian Ministry of Education · Programming &amp; AI · 2026/2027</p>
+  <h1>Project 8: Speed of Isolating an Infected Device in a School Network</h1>
+  <p lang="ar" dir="rtl">إلى أي مدى يقلل عزل الجهاز المصاب بسرعة من انتشار الفيروس في شبكة المدرسة؟</p>
+  <p>Second Year Baccalaureate</p>
+</header>
+
+<main>
+<section>
+  <h2>Project overview</h2>
+  <p>
+    This project looks at what happens when a malware-infected device stays
+    connected to a school network. Our main finding is simple: isolating a
+    suspected device quickly can reduce the time malware has to spread.
+  </p>
+  <p>
+    Isolation is part of <strong>containment (الاحتواء)</strong>. It should
+    normally happen before responders remove malware or restore systems.
+    Isolation helps, but it cannot undo infections that have already happened.
+    The result also depends on how quickly the incident is noticed, how the
+    network is divided, and whether clean backups are available.
+  </p>
+  <p class="callout">
+    <strong>Our answer:</strong> Faster isolation can limit spread, but it is
+    not a complete solution. Schools also need quick reporting, network
+    segmentation, preparation, and tested backups.
+  </p>
+  <p class="small">
+    We use the response stages in order as a guide. In a real incident,
+    responders may repeat steps or work on some of them at the same time.
+  </p>
+</section>
+
+<section>
+  <h2>1. What is a security incident?</h2>
+  <p>
+    A <strong>security incident (حادث أمني)</strong> is an event that threatens
+    or harms information or computer systems. The textbook describes three
+    types:
+  </p>
+  <div class="grid">
+    <div class="card">
+      <strong>Information leak (تسريب المعلومات)</strong>
+      <p>Information is seen or shared by someone who is not authorized to access it.</p>
+    </div>
+    <div class="card">
+      <strong>Data tampering (التلاعب بالبيانات)</strong>
+      <p>Data is changed, damaged, or deleted without permission.</p>
+    </div>
+    <div class="card">
+      <strong>Service outage (تعطل الخدمة)</strong>
+      <p>A system or service becomes unavailable or cannot be used.</p>
+    </div>
+  </div>
+  <p>
+    A malware outbreak or ransomware incident can cause more than one type of
+    harm. For example, ransomware may encrypt shared files and stop staff from
+    using a school service.
+  </p>
+  <p>
+    Malware may move between connected devices or services. The route depends
+    on the malware and the network. Shared files, compromised accounts, and
+    vulnerable devices are possible examples, not guaranteed routes.
+  </p>
+  <h3>Possible school network spread</h3>
+  <pre aria-label="Possible school network infection paths">
+                         Internet
+                            |
+                      [School Router]
+                            |
+                    [Core Network Switch]
+                    /          |          \
+          [Computer Lab]  [Staff Network]  [Shared Server]
+             |                 |                 |
+        [Device A*] ------> [Device B] ------> [File Share]
+
+*Arrows show possible paths only. Actual spread depends on the malware,
+network access, vulnerabilities and school security controls.
+  </pre>
+  <p class="small">
+    Students should report a suspicious device to the responsible staff member
+    and follow school instructions. They should not investigate or handle a
+    live incident on their own.
+  </p>
+</section>
+
+<section>
+  <h2>2. The six incident-response stages</h2>
+  <ol>
+    <li><strong>Preparation (الاستعداد):</strong> Make plans, assign responsibilities, and prepare tools and backups.</li>
+    <li><strong>Detection (الكشف):</strong> Notice and assess signs of an incident.</li>
+    <li><strong>Containment (الاحتواء):</strong> Limit harm and stop or restrict further spread.</li>
+    <li><strong>Eradication (الاستئصال):</strong> Remove the cause of the incident.</li>
+    <li><strong>Recovery (التعافي):</strong> Restore systems and services safely.</li>
+    <li><strong>Prevention of recurrence (منع التكرار):</strong> Learn from the incident and reduce the chance of another one.</li>
+  </ol>
+  <h3>Why isolate before cleaning or restoring?</h3>
+  <p>
+    If an infected device stays connected, it may continue to communicate or
+    spread malware. Containment limits that risk. Responders can then remove
+    the cause and restore systems with less chance of immediate reinfection.
+    In an actual incident, new information may mean isolating more devices or
+    repeating a step.
+  </p>
+  <h3>Short presentation outline</h3>
+  <ol>
+    <li>Introduce the guiding question.</li>
+    <li>Explain security incidents and their three types.</li>
+    <li>Show the six response stages and explain containment.</li>
+    <li>Compare the two documented incidents.</li>
+    <li>Present the 20-device simulation and its assumptions.</li>
+    <li>Finish with the limits of isolation and the team’s conclusion.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>3. Two documented incidents</h2>
+  <p>
+    These reports describe real incidents, but they do not provide the same
+    device-by-device isolation times. We have not guessed the missing times.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Incident</th>
+        <th>Reported timing and response</th>
+        <th>Reported impact</th>
+        <th>What we can learn</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>WannaCry, NHS England, 2017</strong></td>
+        <td>
+          NHS Digital was alerted shortly after 13:00 on 12 May. The incident
+          response was activated at 16:00. A kill-switch was discovered that
+          evening.
+        </td>
+        <td>
+          The UK National Audit Office reported disruption in at least 34% of
+          NHS trusts, with other NHS organizations also affected. The NHS
+          review reported more than 230,000 infected computers in at least
+          150 countries within a day.
+        </td>
+        <td>
+          A fast, coordinated response matters, but a large outbreak can spread
+          widely before all affected organizations contain it. The sources do
+          not give one isolation time for every affected organization.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Active Learning Trust, UK schools, 2024</strong></td>
+        <td>
+          The Trust reported first indications at about 6:30 a.m. on 10 July.
+          It described immediate containment actions, including changes to
+          accounts, firewall rules, and remote access.
+        </td>
+        <td>
+          Encrypted files affected 10 sites. Several schools could not access
+          management or IT systems, and restoring services involved rebuilding
+          server infrastructure.
+        </td>
+        <td>
+          Containment can require several actions, not just isolating one
+          device. The report does not state the exact time taken to isolate a
+          device.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small">
+    These cases are not a controlled test of fast isolation versus slow
+    isolation. The reports do not give enough comparable timing information
+    for that conclusion.
+  </p>
+</section>
+
+<section>
+  <h2>4. Twenty-device simulation</h2>
+  <p>
+    We model a virtual network with 20 devices. Device 1 starts infected. For
+    this simple example, one additional device becomes infected during each
+    minute until isolation. Isolation takes effect at the end of the stated
+    minute.
+  </p>
+  <p>
+    This is a classroom model, not observed outbreak data or a prediction of
+    what would happen in a real school. Real spread depends on the malware,
+    devices, connections, security controls, and response.
+  </p>
+  <h3>Simulation results</h3>
+  <table>
+    <thead>
+      <tr><th>Isolation time</th><th>Infected devices at isolation</th><th>Still uninfected</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1 minute</td><td>2 of 20</td><td>18 of 20</td></tr>
+      <tr><td>5 minutes</td><td>6 of 20</td><td>14 of 20</td></tr>
+      <tr><td>15 minutes</td><td>16 of 20</td><td>4 of 20</td></tr>
+    </tbody>
+  </table>
+  <h3>Excel model instructions</h3>
+  <p>Use these exact column headers in row 1:</p>
+  <p>
+    <code>Minute</code>,
+    <code>New Infections - 1 min</code>,
+    <code>Total Infected - 1 min</code>,
+    <code>New Infections - 5 min</code>,
+    <code>Total Infected - 5 min</code>,
+    <code>New Infections - 15 min</code>,
+    <code>Total Infected - 15 min</code>
+  </p>
+  <ol>
+    <li>Enter minutes 0 through 20 in column A.</li>
+    <li>In row 2, enter <code>1</code> in each Total Infected column (C, E, and G). This is the initial infected device.</li>
+    <li>In row 3, use the formulas below, then fill them down through minute 20.</li>
+  </ol>
+  <pre>
+B3 =IF(AND(A3&lt;=1,C2&lt;20),1,0)
+C3 =MIN(20,C2+B3)
+
+D3 =IF(AND(A3&lt;=5,E2&lt;20),1,0)
+E3 =MIN(20,E2+D3)
+
+F3 =IF(AND(A3&lt;=15,G2&lt;20),1,0)
+G3 =MIN(20,G2+F3)
+  </pre>
+  <p>
+    These formulas count one new infection per minute up to and including the
+    isolation minute. Make a line chart with <strong>Minute</strong> on the
+    horizontal axis and <strong>Total infected devices</strong> on the vertical
+    axis. Add the three total-infected columns as the chart’s lines. Title it
+    “Illustrative infections under three isolation times.”
+  </p>
+  <p class="small">
+    Label the chart with the model assumption. If your class defines isolation
+    as happening before the spread in that minute, change the timing rule and
+    update the results.
+  </p>
+</section>
+
+<section>
+  <h2>5. Is fast isolation enough?</h2>
+  <p>No. It helps, but other factors affect the outcome:</p>
+  <ul>
+    <li><strong>Detection speed:</strong> Staff can only begin responding after someone notices and reports a problem.</li>
+    <li><strong>Network segmentation:</strong> Separating network areas can limit how far an infection can move.</li>
+    <li><strong>Backups:</strong> Clean, tested backups help restore data, but do not stop the initial infection or spread.</li>
+    <li><strong>Other infected devices:</strong> Isolating one device will not contain devices that are already infected.</li>
+    <li><strong>Preparation:</strong> Clear procedures help staff respond without confusion.</li>
+  </ul>
+  <p class="callout">
+    <strong>Risk = Impact × Likelihood</strong><br>
+    <span lang="ar" dir="rtl">المخاطر = الأثر × الاحتمالية</span><br>
+    A school should assess both the possible harm and the chance of it
+    happening. Risks that are high in both impact and likelihood should be
+    addressed first.
+  </p>
+</section>
+
+<section>
+  <h2>6. Questions students may be asked</h2>
+  <ol>
+    <li>
+      <strong>What is a security incident?</strong><br>
+      It is an event that threatens or harms information or systems, such as
+      an information leak, data tampering, or service outage.
+    </li>
+    <li>
+      <strong>What are the six incident-response stages?</strong><br>
+      Preparation, Detection, Containment, Eradication, Recovery, and
+      Prevention of recurrence.
+    </li>
+    <li>
+      <strong>Why does containment come before eradication and recovery?</strong><br>
+      The infected device may keep spreading malware while connected. Isolation
+      limits that risk before responders clean or restore systems.
+    </li>
+    <li>
+      <strong>How does the textbook define risk?</strong><br>
+      Risk equals Impact multiplied by Likelihood. High-impact, high-likelihood
+      risks should be prioritized.
+    </li>
+    <li>
+      <strong>What lesson did we take from WannaCry?</strong><br>
+      A malware outbreak can affect many organizations quickly, so preparation
+      and coordinated response matter. The reports do not give one exact
+      isolation time for every affected organization.
+    </li>
+    <li>
+      <strong>Why is isolation speed alone not enough?</strong><br>
+      Detection may be delayed, other devices may already be infected, and
+      network design matters. Segmentation and tested backups also help limit
+      harm and support recovery.
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>7. Team roles and assembly plan</h2>
+  <table>
+    <thead><tr><th>Student</th><th>Contribution</th></tr></thead>
+    <tbody>
+      <tr><td>Student 1</td><td>Incident definition, incident types, internal spread, and network diagram.</td></tr>
+      <tr><td>Student 2</td><td>Six response stages, containment explanation, and slide outline.</td></tr>
+      <tr><td>Student 3</td><td>Two documented incidents, comparison table, and source checking.</td></tr>
+      <tr><td>Student 4</td><td>Excel simulation, formulas, assumptions, summary, and chart.</td></tr>
+      <tr><td>Student 5</td><td>Evaluation, survey, final editing, and presentation coordination.</td></tr>
+    </tbody>
+  </table>
+  <h3>Short student survey</h3>
+  <ol>
+    <li>Whom would you tell if a school device showed an unexpected security warning?</li>
+    <li>Do you know the school’s approved way to report a suspicious device?</li>
+    <li>What signs might make you report a device as suspicious?</li>
+    <li>Would you keep using or sharing files from a device showing an unusual warning? Why?</li>
+    <li>Why might IT staff isolate a device before cleaning or restoring it?</li>
+    <li>What would help you report a problem sooner?</li>
+  </ol>
+  <p class="small">
+    Do not collect passwords, student records, or unnecessary personal
+    information in the survey.
+  </p>
+  <h3>Final assembly checklist</h3>
+  <ol>
+    <li>Put the sections in the order shown on this page.</li>
+    <li>Use the same fonts, colors, and citation style throughout.</li>
+    <li>Check that the simulation assumptions and chart labels are clear.</li>
+    <li>Check every source link and remove personal or confidential information.</li>
+    <li>Proofread together, then export or share the final HTML and presentation.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Brief presenter script</h2>
+  <p>
+    “Our project asks how much quick isolation can reduce malware spread in a
+    school network. The textbook places containment after detection and before
+    eradication and recovery. In our illustrative 20-device model, earlier
+    isolation leads to fewer infected devices under the assumptions we chose.
+    Real incidents show that outbreaks can cause wide disruption, but public
+    reports do not always state exact isolation times. Our conclusion is that
+    quick isolation helps, but schools also need fast reporting, network
+    segmentation, preparation, and tested backups.”
+  </p>
+</section>
+
+<section>
+  <h2>References</h2>
+  <ol>
+    <li>
+      <strong>Textbook:</strong> Al-Faez, <em>2nd Year Baccalaureate</em>,
+      Chapter 2 – Lesson 3: “Incident Response and Risk Management,” pp. 80–82.
+      Used as the theoretical foundation for the incident types, six response
+      stages, and risk formula.
+    </li>
+    <li>
+      <strong>WannaCry:</strong> NHS England, <em>Lessons learned review of the
+      WannaCry Ransomware Cyber Attack</em>.<br>
+      <a href="https://www.england.nhs.uk/aac/wp-content/uploads/2018/02/lessons-learned-review-wannacry-ransomware-cyber-attack-cio-review.pdf">
+        https://www.england.nhs.uk/aac/wp-content/uploads/2018/02/lessons-learned-review-wannacry-ransomware-cyber-attack-cio-review.pdf
+      </a>
+    </li>
+    <li>
+      <strong>WannaCry and the NHS:</strong> UK National Audit Office,
+      <em>Investigation: WannaCry cyber attack and the NHS</em>.<br>
+      <a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/">
+        https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/
+      </a>
+    </li>
+    <li>
+      <strong>School ransomware case:</strong> UK Department for Education
+      Cyber Security Hub, <em>Active Learning Trust ransomware</em>.<br>
+      <a href="https://cyber-security-hub.education.gov.uk/active-learning-trust">
+        https://cyber-security-hub.education.gov.uk/active-learning-trust
+      </a>
+    </li>
+  </ol>
+  <p class="small">
+    Incident timing and impact figures in this project are attributed to these
+    reports. Where the reports do not state an exact isolation time, the project
+    says so rather than estimating one.
+  </p>
+</section>
+</main>
+
+<footer>
+  Project 8 · Programming &amp; AI · 2026/2027<br>
+  Team members: ______________________________________________
+</footer>
+</body>
+</html>
